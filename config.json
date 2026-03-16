@@ -1,0 +1,44 @@
+{
+    "training": {
+        "batch_size": 64,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.0001,
+        "epochs": 100,
+        "early_stopping_patience": 10,
+        "lr_scheduler_patience": 5,
+        "lr_scheduler_factor": 0.5
+    },
+    "model": {
+        "lcnn": {
+            "in_channels": 1,
+            "dropout_rate": 0.5
+        },
+        "resnet": {
+            "in_channels": 1,
+            "num_blocks": [2, 2, 2, 2],
+            "dropout_rate": 0.5
+        },
+        "rawcnn": {
+            "in_channels": 1,
+            "dropout_rate": 0.5
+        }
+    },
+    "features": {
+        "mfcc": {
+            "n_mfcc": 40,
+            "target_length": 100
+        },
+        "melspectrogram": {
+            "n_mels": 128,
+            "target_length": 100
+        },
+        "raw": {
+            "target_length": 64000
+        }
+    },
+    "detection": {
+        "threshold": 0.5,
+        "window_size": 4.0,
+        "hop_size": 1.0
+    }
+}
